@@ -57,15 +57,14 @@ def compare_padmet(input_dir, output_dir):
     Compare padmet files from each annotation tool and create tsv files
     """
 
-    padmet_command = f"""
-    mkdir -p {output_dir}/tsv_files
-    padmet compare_padmet --padmet={input_dir} --output={output_dir}/tsv_files -v
-    """
-    try:
-        subprocess.run(padmet_command)
-        return f"{output_dir}/tsv_files/reactions.tsv"
-    except Exception as e:
-        print(f"ERROR: can't run compare_padmet with error \n{e}")
+    padmet_commands = [f"mkdir", "-p", f"{output_dir}/tsv_files"]
+    padmet_commands.append("padmet", "compare_padmet", f"--padmet={input_dir}", f"--output={output_dir}/tsv_files", "-v")
+    for padmet_command in padmet_commands :
+        try:
+            subprocess.run(padmet_command)
+        except Exception as e:
+            print(f"ERROR: can't run compare_padmet with error \n{e}")
+    return f"{output_dir}/tsv_files/reactions.tsv"
 
 def map_pwys_to_GSMs(options) :
     """
