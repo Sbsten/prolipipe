@@ -99,9 +99,7 @@ def render_quarto_report(directory, input_files):
 
     shutil.copy(report_path, directory)
     os.chdir(directory)
-    quarto_command = f"""
-    quarto render report.qmd --output-dir quarto_report -P input_dir_name:{input_files}
-    """
+    quarto_command = ["quarto", "render", "report.qmd", "--output-dir", "quarto_report", "-P", f"input_dir_name:{input_files}"]
     subprocess.run(quarto_command)
     os.remove("report.qmd")
 
