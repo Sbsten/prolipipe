@@ -20,6 +20,8 @@ import os
 import glob
 import pandas as pd
 
+
+
 def get_heatmap_df(df_input, col_completion, ordered_species, col_species = "Species", filename = ""):
     """
         from the df of a Prolipipe result file, prepare numeric values for a visualization of completion percentage accross species on a heatmap
